@@ -8,7 +8,7 @@
   <title>راب‌ران‌یار | مارکت آیتم‌های ROB RUN</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -20,20 +20,22 @@
 
   <main id="home">
     <section class="market-hero wrap">
-      <div class="hero-art">
+      <div class="hero-art" id="featuredSlider">
         <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
         <div class="hero-glow"></div>
-        <span class="hero-kicker">ROB RUN / EXCLUSIVE DROP</span>
-        <img class="hero-vehicle" src="https://robrun.social/static/vendor/2b/2bd37717b81ef1d724fcc5f1e9ba034f04e90ec0e71c3ca9a59a67c721d0d7de.webp" alt="Buletti Soltempra in-game vehicle">
-        <div class="hero-float float-gold"><img src="https://robrun.social/static/vendor/8e/8e47e58f8d3d4fb8683150313bf959d1cb8142dc69249b5e3375522fe696f487.webp" alt=""><span>GOLD BAR</span></div>
-        <div class="hero-float float-cash"><img src="https://robrun.social/static/vendor/66/668eb0ca28e6002271fba7fd46e4b4c86d095f03e3381f7cd450bd6b4b15fb73.webp" alt=""><span>BANK CASH</span></div>
-        <span class="hero-class">EXOTIC<br><b>01 / 04</b></span>
+        <span class="hero-kicker">ROB RUN / RARE ITEM SHOWCASE</span>
+        <img class="hero-vehicle" id="heroSlideImage" src="https://robrun.social/static/vendor/2b/2bd37717b81ef1d724fcc5f1e9ba034f04e90ec0e71c3ca9a59a67c721d0d7de.webp" alt="Buletti Soltempra in-game vehicle">
+        <div class="hero-float float-gold"><img src="https://robrun.social/static/vendor/8e/8e47e58f8d3d4fb8683150313bf959d1cb8142dc69249b5e3375522fe696f487.webp" alt="Gold Bar"><span>GOLD BAR</span></div>
+        <div class="hero-float float-cash"><img src="https://robrun.social/static/vendor/66/668eb0ca28e6002271fba7fd46e4b4c86d095f03e3381f7cd450bd6b4b15fb73.webp" alt="Bank Money Bag"><span>BANK CASH</span></div>
+        <div class="hero-slide-label"><span id="heroSlideRarity">EXOTIC</span><b id="heroSlideIndex">01 / 07</b></div>
+        <div class="hero-slide-controls"><button type="button" id="heroPrev" aria-label="آیتم قبلی">‹</button><div class="hero-dots" id="heroDots"></div><button type="button" id="heroNext" aria-label="آیتم بعدی">›</button></div>
       </div>
       <div class="hero-copy">
         <div class="crumb"><span>خانه</span><b>/</b><span>مارکت</span></div>
         <span class="hero-overline"><i></i> THE PLAYER MARKETPLACE</span>
-        <h1>غنیمت بعدی<br><em>اینجا منتظرته.</em></h1>
-        <p>ماشین‌های خاص، محموله‌ها و آیتم‌های کمیاب ROB RUN را پیدا کن؛ جزئیات هر آگهی را ببین و برای معامله آماده شو.</p>
+        <h1>غنیمت بعدی<br><em id="heroSlideTitle">اینجا منتظرته.</em></h1>
+        <p id="heroSlideDescription">ماشین‌های خاص، محموله‌ها و آیتم‌های کمیاب ROB RUN را پیدا کن؛ جزئیات هر آگهی را ببین و برای معامله آماده شو.</p>
+        <div class="hero-slide-detail"><span id="heroSlideCategory">EXOTIC VEHICLE</span><i></i><span id="heroSlideName">BULETTI SOLTEMPRA</span></div>
         <div class="hero-actions"><a href="#market" class="hero-primary">مشاهده آیتم‌ها <b>←</b></a><span class="hero-subtext">BUY <i>·</i> SELL <i>·</i> TRADE</span></div>
       </div>
     </section>

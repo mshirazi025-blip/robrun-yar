@@ -123,43 +123,41 @@ renderFilters();
 renderCategories();
 
 const heroSlides = [
-  {name:'Buletti Soltempra',title:'ماشین افسانه‌ای شهر',category:'EXOTIC VEHICLE',rarity:'EXOTIC',description:'سوپراسپرت کمیاب Buletti؛ یکی از خاص‌ترین وسایل نقلیه ROB RUN.',image:'https://robrun.social/static/vendor/2b/2bd37717b81ef1d724fcc5f1e9ba034f04e90ec0e71c3ca9a59a67c721d0d7de.webp',alt:'Buletti Soltempra'},
-  {name:'Settlement Title · Level 3',title:'مالکیت یک منطقه سطح سه',category:'LEGENDARY STRUCTURE',rarity:'LEGENDARY',description:'سند Settlement سطح ۳؛ برای خرید و مالکیت یک Settlement در منطقه سطح سه.',image:'https://robrun.social/static/vendor/61/61c62a830caba2184b75d908037dddb8fe9e5f98a33ea73ba62fdc5669d51ba8.webp',alt:'Settlement Title level 3'},
-  {name:'Cash',title:'دسته‌های پول داخل بازی',category:'UNCOMMON VALUABLE',rarity:'UNCOMMON',description:'پول نقدی که در سرقت‌ها و نقاط مختلف شهر به دست می‌آید.',image:'https://robrun.social/static/vendor/66/668eb0ca28e6002271fba7fd46e4b4c86d095f03e3381f7cd450bd6b4b15fb73.webp',alt:'ROB RUN cash'},
-  {name:'Jammer',title:'ابزار کمیاب سرقت هتل',category:'EXOTIC SECURITY TOOL',rarity:'EXOTIC',description:'ابزار ویژه برای نفوذ به نمایشگاه Grand Hotel و سرقت Buletti.',image:'https://robrun.social/static/vendor/69/692be335b5c138465d8930174767b050b81dd7d7f74b57202cac2c7e9a718f98.webp',alt:'ROB RUN Jammer'},
-  {name:'Drill',title:'دریل گاوصندوق بانک',category:'LEGENDARY HEIST TOOL',rarity:'LEGENDARY',description:'ابزار سنگین موردنیاز برای نفوذ به خزانه بانک؛ آیتمی مهم برای سرقت بزرگ.',image:'https://robrun.social/static/vendor/74/74dd719724f37e7d5eaea17008706719309b96a770e4a7f64e99795a1e146d0e.webp',alt:'ROB RUN Bank Drill'},
-  {name:'Glass Cutter',title:'شیشه‌بُر گالری',category:'LEGENDARY HEIST TOOL',rarity:'LEGENDARY',description:'ابزار برش شیشه برای سرقت اثر نمایشی از Art Gallery.',image:'https://robrun.social/static/vendor/59/5993c844375fd96182207354fa62f46aadf2fdc3762f9c5ca8b2000ca2d11752.webp',alt:'ROB RUN Glass Cutter'},
-  {name:'Cargo Sheet · Level 3',title:'برگه محموله سطح سه',category:'LEGENDARY CARGO ITEM',rarity:'LEGENDARY',description:'Cargo Sheet تکمیل‌شده سطح سه؛ پس از تحویل محموله‌ها به Smuggler کامل می‌شود.',image:'https://robrun.social/static/vendor/81/81c1b0553bc98a4dbb4bb36fc34897e9c113fad09dfad429366550d18866cc22.webp',alt:'ROB RUN Cargo Sheet level 3'}
+  {name:'Buletti Soltempra',category:'EXOTIC VEHICLE',rarity:'EXOTIC',image:'https://robrun.social/static/vendor/2b/2bd37717b81ef1d724fcc5f1e9ba034f04e90ec0e71c3ca9a59a67c721d0d7de.webp',alt:'Buletti Soltempra'},
+  {name:'Settlement Title · Level 3',category:'LEGENDARY STRUCTURE',rarity:'LEGENDARY',image:'https://robrun.social/static/vendor/61/61c62a830caba2184b75d908037dddb8fe9e5f98a33ea73ba62fdc5669d51ba8.webp',alt:'Settlement Title level 3'},
+  {name:'Cash',category:'IN-GAME CURRENCY',rarity:'CASH',image:'https://robrun.social/static/vendor/66/668eb0ca28e6002271fba7fd46e4b4c86d095f03e3381f7cd450bd6b4b15fb73.webp',alt:'ROB RUN in-game Cash'},
+  {name:'Jammer',category:'EXOTIC SECURITY TOOL',rarity:'EXOTIC',image:'https://robrun.social/static/vendor/69/692be335b5c138465d8930174767b050b81dd7d7f74b57202cac2c7e9a718f98.webp',alt:'ROB RUN Jammer'},
+  {name:'Drill',category:'LEGENDARY HEIST TOOL',rarity:'LEGENDARY',image:'https://robrun.social/static/vendor/74/74dd719724f37e7d5eaea17008706719309b96a770e4a7f64e99795a1e146d0e.webp',alt:'ROB RUN Bank Drill'},
+  {name:'Glass Cutter',category:'LEGENDARY HEIST TOOL',rarity:'LEGENDARY',image:'https://robrun.social/static/vendor/59/5993c844375fd96182207354fa62f46aadf2fdc3762f9c5ca8b2000ca2d11752.webp',alt:'ROB RUN Glass Cutter'},
+  {name:'Cargo Sheet · Level 3',category:'LEGENDARY CARGO ITEM',rarity:'LEGENDARY',image:'https://robrun.social/static/vendor/81/81c1b0553bc98a4dbb4bb36fc34897e9c113fad09dfad429366550d18866cc22.webp',alt:'ROB RUN Cargo Sheet level 3'}
 ];
-let heroSlideIndex=0, heroTimer;
+let heroSlideIndex=0, heroTimer, heroTransitionTimer;
 const heroImage=document.querySelector('#heroSlideImage');
-const heroTitle=document.querySelector('#heroSlideTitle');
-const heroDescription=document.querySelector('#heroSlideDescription');
-const heroCategory=document.querySelector('#heroSlideCategory');
-const heroName=document.querySelector('#heroSlideName');
+const heroArt=document.querySelector('#featuredSlider');
 const heroRarity=document.querySelector('#heroSlideRarity');
 const heroIndex=document.querySelector('#heroSlideIndex');
 const heroDots=document.querySelector('#heroDots');
 function showHeroSlide(index){
   heroSlideIndex=(index+heroSlides.length)%heroSlides.length;
   const item=heroSlides[heroSlideIndex];
+  window.clearTimeout(heroTransitionTimer);
   heroImage.classList.add('is-changing');
-  window.setTimeout(()=>{
+  heroArt.classList.remove('rarity-uncommon','rarity-epic','rarity-legendary','rarity-exotic','rarity-cash');
+  heroArt.classList.add(item.rarity==='CASH'?'rarity-cash':'rarity-'+item.rarity.toLowerCase());
+  heroTransitionTimer=window.setTimeout(()=>{
     heroImage.src=item.image;
     heroImage.alt=item.alt;
-    heroTitle.textContent=item.title;
-    heroDescription.textContent=item.description;
-    heroCategory.textContent=item.category;
-    heroName.textContent=item.name.toUpperCase();
-    heroRarity.textContent=item.rarity;
+    heroRarity.textContent=item.rarity==='CASH'?'CASH':item.rarity;
     heroIndex.textContent=String(heroSlideIndex+1).padStart(2,'0')+' / '+String(heroSlides.length).padStart(2,'0');
-    heroImage.classList.remove('is-changing');
-  },180);
+    const reveal=()=>heroImage.classList.remove('is-changing');
+    if(heroImage.complete)reveal();
+    else heroImage.addEventListener('load',reveal,{once:true});
+  },420);
   heroDots.querySelectorAll('button').forEach((dot,i)=>dot.classList.toggle('active',i===heroSlideIndex));
 }
 function resetHeroTimer(){
   window.clearInterval(heroTimer);
-  heroTimer=window.setInterval(()=>showHeroSlide(heroSlideIndex+1),5200);
+  heroTimer=window.setInterval(()=>showHeroSlide(heroSlideIndex+1),6500);
 }
 heroDots.innerHTML=heroSlides.map((_,i)=>'<button type="button" aria-label="نمایش اسلاید '+(i+1)+'" data-slide="'+i+'"></button>').join('');
 heroDots.addEventListener('click',e=>{
@@ -168,8 +166,7 @@ heroDots.addEventListener('click',e=>{
 });
 document.querySelector('#heroPrev').addEventListener('click',()=>{showHeroSlide(heroSlideIndex-1);resetHeroTimer();});
 document.querySelector('#heroNext').addEventListener('click',()=>{showHeroSlide(heroSlideIndex+1);resetHeroTimer();});
-document.querySelector('#featuredSlider').addEventListener('mouseenter',()=>window.clearInterval(heroTimer));
-document.querySelector('#featuredSlider').addEventListener('mouseleave',resetHeroTimer);
-showHeroSlide(0);resetHeroTimer();
+showHeroSlide(0);
+resetHeroTimer();
 
 render();

@@ -33,7 +33,7 @@ const products = [
   {id:1,name:'Buletti Soltempra',fa:'بولتی سولتمپرا · خودروی اسپرت',category:'Vehicles',rarity:'Exotic',price:4850000,delivery:'۳۰ تا ۶۰ دقیقه',icon:'https://robrun.social/static/vendor/2b/2bd37717b81ef1d724fcc5f1e9ba034f04e90ec0e71c3ca9a59a67c721d0d7de.webp',fresh:1,featured:true},
   {id:2,name:'Bank Money Bag',fa:'کیسه پول بانک',category:'Cargo',rarity:'Legendary',price:690000,delivery:'۱۵ تا ۳۰ دقیقه',icon:'https://robrun.social/static/vendor/66/668eb0ca28e6002271fba7fd46e4b4c86d095f03e3381f7cd450bd6b4b15fb73.webp',fresh:2},
   {id:3,name:'Gold Bar',fa:'شمش طلا',category:'Loot',rarity:'Legendary',price:920000,delivery:'۱۵ تا ۳۰ دقیقه',icon:'https://robrun.social/static/vendor/8e/8e47e58f8d3d4fb8683150313bf959d1cb8142dc69249b5e3375522fe696f487.webp',fresh:3},
-  {id:4,name:'Pit Bull Bobblehead',fa:'مجسمه سگ پیت‌بول',category:'Loot',subtype:'Car parts',subtypeFa:'قطعات خودرو',rarity:'Legendary',price:1250000,delivery:'حداکثر ۱ ساعت',icon:'https://robrun.social/static/vendor/c0/c0f33334bd1d9ea494046cf3f7017af5f104304581252eccd03f0fbf5a19ac63.webp',fresh:4}
+  {id:4,name:'Pit Bull Bobblehead',fa:'مجسمه سگ پیت‌بول',category:'Loot',rarity:'Legendary',price:1250000,delivery:'حداکثر ۱ ساعت',icon:'https://robrun.social/static/vendor/c0/c0f33334bd1d9ea494046cf3f7017af5f104304581252eccd03f0fbf5a19ac63.webp',fresh:4}
 ];
 
 const categoryMap = Object.fromEntries(categories.map(c=>[c.en,c]));

@@ -156,7 +156,7 @@ let hubIndex=0,hubTimer,hubProgressTimer;
 const hubDuration=6200;
 function showHubSlide(index){
   hubIndex=(index+hubSlides.length)%hubSlides.length;
-  hubTrack.style.transform='translateX('+(-hubIndex*100)+'%)';
+  hubTrack.style.transform='translate3d('+(-hubIndex*20)+'%,0,0)';
   hubCurrent.textContent=String(hubIndex+1).padStart(2,'0');
   hubDots.querySelectorAll('button').forEach((dot,i)=>dot.classList.toggle('active',i===hubIndex));
   hubProgress.style.transition='none';

@@ -161,3 +161,13 @@ body{font-family:var(--font-fa)!important}
 @media(prefers-reduced-motion:reduce){
  #heroSlideImage,.hero-art:after,.hero-vehicle{transition:none!important;animation:none!important}
 }
+
+
+/* Clean featured stage: remove decorative side chips and old purple static glow */
+.hero-glow,.hero-float{display:none!important}
+.hero-art:after{background:var(--hero-tint);opacity:.2;filter:blur(82px);width:270px;height:270px}
+.hero-art.rarity-cash:after{opacity:0}
+.hero-art.rarity-uncommon{--hero-tint:#58d69a}
+.hero-art.rarity-epic{--hero-tint:#a879f5}
+.hero-art.rarity-legendary{--hero-tint:#e7b94d}
+.hero-art.rarity-exotic{--hero-tint:#f08b62}

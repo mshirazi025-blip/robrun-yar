@@ -84,13 +84,6 @@ document.querySelector('#filters').addEventListener('click',e=>{
   document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));
   render();
 });
-document.querySelector('#categoryGrid').addEventListener('click',e=>{
-  const b=e.target.closest('[data-jump]');if(!b)return;
-  activeCategory=b.dataset.jump;
-  document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.category===activeCategory));
-  render();
-  document.querySelector('#market').scrollIntoView({behavior:'smooth'});
-});
 document.querySelector('.catalog-tabs').addEventListener('click',e=>{
   const b=e.target.closest('[data-tab]');if(!b)return;
   activeCategory=b.dataset.tab;

@@ -118,7 +118,7 @@ button,input,select{font-family:'Vazirmatn','Inter',sans-serif}
 
 
 /* Explicit type system: IranSans for Persian, Montserrat for English */
-:root{--font-fa:'IRANSans','IranSans',Tahoma,sans-serif;--font-en:'Montserrat',Arial,sans-serif}
+:root{--font-fa:'Vazirmatn',Tahoma,sans-serif;--font-en:'Montserrat',Arial,sans-serif}
 html,body,button,input,select,textarea{font-family:var(--font-fa)!important}
 body{font-family:var(--font-fa)!important}
 .brand-name small,.eyebrow,.hero-kicker,.hero-overline,.hero-class,
@@ -183,7 +183,7 @@ body{font-family:var(--font-fa)!important}
 .hero-art.rarity-cash:after{opacity:0}
 .hero-art.rarity-cash #heroSlideImage{transform:scale(1.34)}
 .hero-copy h1,.hero-copy h1 em{
-  font-family:'IRANSans',Tahoma,sans-serif!important;
+  font-family:'Vazirmatn',Tahoma,sans-serif!important;
   font-weight:700!important;
   letter-spacing:-.7px;
   font-synthesis:weight;
@@ -194,3 +194,9 @@ body{font-family:var(--font-fa)!important}
  .hero-copy h1{font-size:34px;line-height:1.55}
  .hero-art.rarity-cash #heroSlideImage{transform:scale(1.22)}
 }
+
+
+/* Persian typography: Vazirmatn throughout */
+:root{--font-fa:'Vazirmatn',Tahoma,sans-serif}
+html,body,button,input,select,textarea{font-family:'Vazirmatn',Tahoma,sans-serif!important}
+.hero-copy h1,.hero-copy h1 em{font-family:'Vazirmatn',Tahoma,sans-serif!important}

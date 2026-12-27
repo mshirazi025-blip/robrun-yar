@@ -171,3 +171,26 @@ body{font-family:var(--font-fa)!important}
 .hero-art.rarity-epic{--hero-tint:#a879f5}
 .hero-art.rarity-legendary{--hero-tint:#e7b94d}
 .hero-art.rarity-exotic{--hero-tint:#f08b62}
+
+
+/* Final hero cleanup and typography correction */
+.hero-kicker,.hero-overline,.crumb,.hero-slide-label,.hero-slide-controls{display:none!important}
+.hero-art:after{opacity:.34;filter:blur(76px);width:300px;height:300px}
+.hero-art.rarity-uncommon{--hero-tint:#54e39a}
+.hero-art.rarity-epic{--hero-tint:#aa7aff}
+.hero-art.rarity-legendary{--hero-tint:#ffd05c}
+.hero-art.rarity-exotic{--hero-tint:#ff895c}
+.hero-art.rarity-cash:after{opacity:0}
+.hero-art.rarity-cash #heroSlideImage{transform:scale(1.34)}
+.hero-copy h1,.hero-copy h1 em{
+  font-family:'IRANSans',Tahoma,sans-serif!important;
+  font-weight:700!important;
+  letter-spacing:-.7px;
+  font-synthesis:weight;
+}
+.hero-copy h1{font-size:clamp(36px,4.2vw,52px);line-height:1.55}
+.hero-copy h1 em{font-size:inherit}
+@media(max-width:680px){
+ .hero-copy h1{font-size:34px;line-height:1.55}
+ .hero-art.rarity-cash #heroSlideImage{transform:scale(1.22)}
+}

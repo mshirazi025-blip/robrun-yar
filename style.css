@@ -266,3 +266,16 @@ html,body,button,input,select,textarea{font-family:'Vazirmatn',Tahoma,sans-serif
  .hub-controls{left:50%;transform:translateX(-50%);bottom:14px}
 }
 @media(prefers-reduced-motion:reduce){.hub-track,.hub-symbol{transition:none!important;animation:none!important}}
+
+
+/* Fix feature slider sizing and show real ROB RUN item artwork */
+.hub-track{width:500%;flex:0 0 500%}
+.hub-slide{flex:0 0 20%;min-width:0}
+.hub-art{overflow:visible}
+.hub-feature-image{position:absolute;z-index:2;width:min(78%,330px);height:min(88%,235px);object-fit:contain;filter:drop-shadow(0 22px 28px #0009) drop-shadow(0 0 22px color-mix(in srgb,var(--hub-color),transparent 58%));animation:hubImageFloat 5.2s ease-in-out infinite;transition:opacity .45s ease,transform .6s ease}
+@keyframes hubImageFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.hub-art:has(.hub-feature-image){isolation:isolate}
+.hub-art:has(.hub-feature-image):before{opacity:.34;filter:blur(58px)}
+.hub-art .hub-symbol,.hub-art .guide-card,.hub-art .news-sheet,.hub-art .item-stack,.hub-art .collection-cards{opacity:.2;transform:scale(.88)}
+.hub-art .map-grid,.hub-art .map-route,.hub-art .map-ring,.hub-art .guide-orbit,.hub-art .news-orbit,.hub-art .item-orbit,.hub-art .collection-orbit{opacity:.45}
+@media(max-width:760px){.hub-feature-image{height:155px;width:75%}}

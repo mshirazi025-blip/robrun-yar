@@ -134,9 +134,6 @@ const heroSlides = [
 let heroSlideIndex=0, heroTimer, heroTransitionTimer;
 const heroImage=document.querySelector('#heroSlideImage');
 const heroArt=document.querySelector('#featuredSlider');
-const heroRarity=document.querySelector('#heroSlideRarity');
-const heroIndex=document.querySelector('#heroSlideIndex');
-const heroDots=document.querySelector('#heroDots');
 function showHeroSlide(index){
   heroSlideIndex=(index+heroSlides.length)%heroSlides.length;
   const item=heroSlides[heroSlideIndex];
@@ -147,26 +144,16 @@ function showHeroSlide(index){
   heroTransitionTimer=window.setTimeout(()=>{
     heroImage.src=item.image;
     heroImage.alt=item.alt;
-    heroRarity.textContent=item.rarity==='CASH'?'CASH':item.rarity;
-    heroIndex.textContent=String(heroSlideIndex+1).padStart(2,'0')+' / '+String(heroSlides.length).padStart(2,'0');
     const reveal=()=>heroImage.classList.remove('is-changing');
     if(heroImage.complete)reveal();
     else heroImage.addEventListener('load',reveal,{once:true});
   },420);
-  heroDots.querySelectorAll('button').forEach((dot,i)=>dot.classList.toggle('active',i===heroSlideIndex));
 }
-function resetHeroTimer(){
+function startHeroAutoplay(){
   window.clearInterval(heroTimer);
   heroTimer=window.setInterval(()=>showHeroSlide(heroSlideIndex+1),6500);
 }
-heroDots.innerHTML=heroSlides.map((_,i)=>'<button type="button" aria-label="نمایش اسلاید '+(i+1)+'" data-slide="'+i+'"></button>').join('');
-heroDots.addEventListener('click',e=>{
-  const dot=e.target.closest('[data-slide]');if(!dot)return;
-  showHeroSlide(Number(dot.dataset.slide));resetHeroTimer();
-});
-document.querySelector('#heroPrev').addEventListener('click',()=>{showHeroSlide(heroSlideIndex-1);resetHeroTimer();});
-document.querySelector('#heroNext').addEventListener('click',()=>{showHeroSlide(heroSlideIndex+1);resetHeroTimer();});
 showHeroSlide(0);
-resetHeroTimer();
+startHeroAutoplay();
 
 render();

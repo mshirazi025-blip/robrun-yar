@@ -55,11 +55,6 @@ function renderFilters(){
     return c?'<button class="filter" data-category="'+c.en+'" style="--cat:'+c.color+'"><span>'+c.en.toUpperCase()+'</span></button>':'';
   }).join('');
 }
-function renderCategories(){
-  document.querySelector('#categoryGrid').innerHTML=categories.map(c=>
-    '<button class="category-card" style="--cat:'+c.color+'" data-jump="'+c.en+'"><span class="cat-icon">'+c.icon+'</span><b>'+c.en.toUpperCase()+'</b><em>EXPLORE <i>↗</i></em></button>'
-  ).join('');
-}
 function render(){
   const q=search.value.trim().toLowerCase();
   const rarity=raritySelect.value;
@@ -120,7 +115,6 @@ grid.addEventListener('click',e=>{
 });
 document.querySelector('#loginBtn').addEventListener('click',()=>notify('ورود و ثبت‌نام در مرحله بعد پیاده‌سازی می‌شود.'));
 renderFilters();
-renderCategories();
 
 const heroSlides = [
   {name:'Buletti Soltempra',category:'EXOTIC VEHICLE',rarity:'EXOTIC',image:'https://robrun.social/static/vendor/2b/2bd37717b81ef1d724fcc5f1e9ba034f04e90ec0e71c3ca9a59a67c721d0d7de.webp',alt:'Buletti Soltempra'},
@@ -157,3 +151,36 @@ showHeroSlide(0);
 startHeroAutoplay();
 
 render();
+
+
+// Five-section future feature carousel
+const hubSlides=[...document.querySelectorAll('.hub-slide')];
+const hubTrack=document.querySelector('#hubTrack');
+const hubDots=document.querySelector('#hubDots');
+const hubCurrent=document.querySelector('#hubCurrent');
+const hubProgress=document.querySelector('#hubProgress');
+let hubIndex=0,hubTimer,hubProgressTimer;
+const hubDuration=6200;
+function showHubSlide(index){
+  hubIndex=(index+hubSlides.length)%hubSlides.length;
+  hubTrack.style.transform='translateX('+(-hubIndex*100)+'%)';
+  hubCurrent.textContent=String(hubIndex+1).padStart(2,'0');
+  hubDots.querySelectorAll('button').forEach((dot,i)=>dot.classList.toggle('active',i===hubIndex));
+  hubProgress.style.transition='none';
+  hubProgress.style.width='0%';
+  requestAnimationFrame(()=>{hubProgress.style.transition='width '+hubDuration+'ms linear';hubProgress.style.width='100%'});
+}
+function restartHubTimer(){
+  window.clearInterval(hubTimer);
+  showHubSlide(hubIndex);
+  hubTimer=window.setInterval(()=>showHubSlide(hubIndex+1),hubDuration);
+}
+hubDots.innerHTML=hubSlides.map((_,i)=>'<button type="button" aria-label="نمایش بخش '+(i+1)+'" data-hub-slide="'+i+'"></button>').join('');
+hubDots.addEventListener('click',e=>{
+  const dot=e.target.closest('[data-hub-slide]');if(!dot)return;
+  showHubSlide(Number(dot.dataset.hubSlide));restartHubTimer();
+});
+document.querySelector('#hubPrev').addEventListener('click',()=>{showHubSlide(hubIndex-1);restartHubTimer()});
+document.querySelector('#hubNext').addEventListener('click',()=>{showHubSlide(hubIndex+1);restartHubTimer()});
+showHubSlide(0);
+hubTimer=window.setInterval(()=>showHubSlide(hubIndex+1),hubDuration);

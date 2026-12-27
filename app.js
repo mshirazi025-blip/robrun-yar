@@ -96,6 +96,19 @@ document.querySelector('#categoryGrid').addEventListener('click',e=>{
   render();
   document.querySelector('#market').scrollIntoView({behavior:'smooth'});
 });
+document.querySelector('.catalog-tabs').addEventListener('click',e=>{
+  const b=e.target.closest('[data-tab]');if(!b)return;
+  activeCategory=b.dataset.tab;
+  document.querySelectorAll('.catalog-tab').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.category===activeCategory));
+  render();
+});
+document.querySelector('#resetFilters').addEventListener('click',()=>{
+  activeCategory='all';search.value='';raritySelect.value='all';sort.value='latest';
+  document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.category==='all'));
+  document.querySelectorAll('.catalog-tab').forEach(x=>x.classList.toggle('active',x.dataset.tab==='all'));
+  render();
+});
 search.addEventListener('input',render);
 sort.addEventListener('change',render);
 raritySelect.addEventListener('change',render);

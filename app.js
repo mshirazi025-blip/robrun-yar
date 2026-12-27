@@ -1,4 +1,4 @@
-// ROBRUN YAR — frontend demo data. Prices and delivery estimates below are illustrative listing examples.
+// ROBRUN YAR — frontend demo data. Prices and delivery estimates are illustrative.
 const rarityMeta = {
   Common: {fa:'معمولی', cls:'common'},
   Uncommon: {fa:'غیرمعمول', cls:'uncommon'},
@@ -8,25 +8,25 @@ const rarityMeta = {
 };
 
 const categories = [
-  {en:'Loot',fa:'غنیمت‌ها',icon:'✦'},
-  {en:'Cargo',fa:'محموله‌ها',icon:'▣'},
-  {en:'Weapons',fa:'سلاح‌ها',icon:'⚔'},
-  {en:'Ammo and grenades',fa:'مهمات و نارنجک‌ها',icon:'◉'},
-  {en:'Body armor and plates',fa:'زره و صفحات محافظ',icon:'⬡'},
-  {en:'Medical',fa:'تجهیزات پزشکی',icon:'✚'},
-  {en:'Breaking tools',fa:'ابزارهای نفوذ',icon:'⌁'},
-  {en:'Self-filling items',fa:'اقلام خودپرشونده',icon:'◌'},
-  {en:'Keys and cards',fa:'کلیدها و کارت‌ها',icon:'⚿'},
-  {en:'Documents',fa:'مدارک',icon:'▤'},
-  {en:'Vehicles',fa:'وسایل نقلیه',icon:'▰'},
-  {en:'Car parts',fa:'قطعات خودرو',icon:'⚙'},
-  {en:'Production',fa:'تولید',icon:'⌘'},
-  {en:'Base and building',fa:'پایگاه و ساختمان',icon:'⌂'},
-  {en:'Upgrades, slots and stats',fa:'ارتقا، اسلات و آمار',icon:'↗'},
-  {en:'Police',fa:'پلیس',icon:'✥'},
-  {en:'Containers and lootables',fa:'ظروف و جعبه‌های غنیمت',icon:'▣'},
-  {en:'Characters',fa:'شخصیت‌ها',icon:'♟'},
-  {en:'Tattoos',fa:'خالکوبی‌ها',icon:'✺'}
+  {en:'Loot',fa:'غنیمت‌ها',icon:'✦',color:'#b7ff55'},
+  {en:'Cargo',fa:'محموله‌ها',icon:'▣',color:'#e9c65b'},
+  {en:'Weapons',fa:'سلاح‌ها',icon:'⚔',color:'#ff795f'},
+  {en:'Ammo and grenades',fa:'مهمات و نارنجک‌ها',icon:'◉',color:'#f3a75d'},
+  {en:'Body armor and plates',fa:'زره و صفحات محافظ',icon:'⬡',color:'#66b8ff'},
+  {en:'Medical',fa:'تجهیزات پزشکی',icon:'✚',color:'#62e8d1'},
+  {en:'Breaking tools',fa:'ابزارهای نفوذ',icon:'⌁',color:'#b58aff'},
+  {en:'Self-filling items',fa:'اقلام خودپرشونده',icon:'◌',color:'#ff9ac7'},
+  {en:'Keys and cards',fa:'کلیدها و کارت‌ها',icon:'⚿',color:'#f5d76e'},
+  {en:'Documents',fa:'مدارک',icon:'▤',color:'#8cb8ff'},
+  {en:'Vehicles',fa:'وسایل نقلیه',icon:'▰',color:'#ff684d'},
+  {en:'Car parts',fa:'قطعات خودرو',icon:'⚙',color:'#9bdbff'},
+  {en:'Production',fa:'تولید',icon:'⌘',color:'#d2a4ff'},
+  {en:'Base and building',fa:'پایگاه و ساختمان',icon:'⌂',color:'#a6c58a'},
+  {en:'Upgrades, slots and stats',fa:'ارتقا، اسلات و آمار',icon:'↗',color:'#7ce0cb'},
+  {en:'Police',fa:'پلیس',icon:'✥',color:'#75a8ff'},
+  {en:'Containers and lootables',fa:'ظروف و جعبه‌های غنیمت',icon:'▣',color:'#d6a86a'},
+  {en:'Characters',fa:'شخصیت‌ها',icon:'♟',color:'#d4a0ff'},
+  {en:'Tattoos',fa:'خالکوبی‌ها',icon:'✺',color:'#ff8eaa'}
 ];
 
 const products = [
@@ -50,19 +50,20 @@ function renderFilters(){
   const filters=document.querySelector('#filters');
   const mainCats=['all','Loot','Cargo','Weapons','Vehicles','Car parts','Keys and cards','Body armor and plates','Medical','Documents','Breaking tools'];
   filters.innerHTML=mainCats.map(key=>{
-    if(key==='all')return '<button class="filter active" data-category="all"><span>ALL</span><small>همه آیتم‌ها</small></button>';
-    const c=categoryMap[key];return c?'<button class="filter" data-category="'+c.en+'"><span>'+c.en.toUpperCase()+'</span><small>'+c.fa+'</small></button>':'';
+    if(key==='all')return '<button class="filter active" data-category="all"><span>ALL</span></button>';
+    const c=categoryMap[key];
+    return c?'<button class="filter" data-category="'+c.en+'" style="--cat:'+c.color+'"><span>'+c.en.toUpperCase()+'</span></button>':'';
   }).join('');
 }
 function renderCategories(){
-  document.querySelector('#categoryGrid').innerHTML=categories.map((c,i)=>
-    '<button class="category-card" style="--cat:'+['#b7ff55','#e9c65b','#ff795f','#f3a75d','#66b8ff','#62e8d1','#b58aff'][i%7]+'" data-jump="'+c.en+'"><span class="cat-icon">'+c.icon+'</span><b>'+c.en.toUpperCase()+'</b><small>'+c.fa+'</small><em>VIEW ITEMS ↗</em></button>'
+  document.querySelector('#categoryGrid').innerHTML=categories.map(c=>
+    '<button class="category-card" style="--cat:'+c.color+'" data-jump="'+c.en+'"><span class="cat-icon">'+c.icon+'</span><b>'+c.en.toUpperCase()+'</b><em>EXPLORE <i>↗</i></em></button>'
   ).join('');
 }
 function render(){
   const q=search.value.trim().toLowerCase();
   const rarity=raritySelect.value;
-  let list=products.filter(p=>(activeCategory==='all'||p.category===activeCategory)&&
+  let list=products.filter(p=>(activeCategory==='all'||p.category===activeCategory||p.subtype===activeCategory)&&
     (rarity==='all'||p.rarity===rarity)&&
     (!q||(p.name+' '+p.fa+' '+p.category+' '+(categoryMap[p.category]?.fa||'')+' '+(p.subtype||'')+' '+(p.subtypeFa||'')).toLowerCase().includes(q)));
   if(sort.value==='low')list.sort((a,b)=>a.price-b.price);

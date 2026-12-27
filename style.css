@@ -115,3 +115,22 @@ button,input,select{font-family:'Vazirmatn','Inter',sans-serif}
  .filter{font-size:9px}.catalog-tab{font-size:9px}
  .recent-items b{font-size:8px}.recent-items small{font-size:8px}
 }
+
+
+/* Explicit type system: IranSans for Persian, Montserrat for English */
+:root{--font-fa:'IRANSans','IranSans',Tahoma,sans-serif;--font-en:'Montserrat',Arial,sans-serif}
+html,body,button,input,select,textarea{font-family:var(--font-fa)!important}
+body{font-family:var(--font-fa)!important}
+.brand-name small,.eyebrow,.hero-kicker,.hero-overline,.hero-class,
+.hero-slide-label,.hero-slide-detail,.hero-subtext,.product-name-en,
+.rarity-pill,.category-tag b,.market-count b,.recent-items b,
+.recent-items small,.sort-control select,.footer>small,
+.hero-slide-controls button{font-family:var(--font-en)!important}
+.product-name-en{font-size:14px;font-weight:700;letter-spacing:0;line-height:1.5}
+.hero-slide-detail,.hero-slide-label,.hero-slide-label b{font-family:var(--font-en)!important}
+@media(max-width:680px){
+  .product-name-en{font-size:12px}
+  .product-name-fa{font-size:10px;line-height:1.9}
+  .filter,.catalog-tab,.delivery,.category-tag{font-size:10px}
+  .recent-items b{font-size:9px}
+}
